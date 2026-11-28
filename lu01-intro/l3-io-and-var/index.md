@@ -57,6 +57,7 @@ Numbers
 ## Date and Time
 
 - [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object
+    - Look at [`DateTime.html](DateTime.html)
 - [`Temporal`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal) new way.
     - I am currently updating the labs to use this new. Safari might not support it yet but Chrome and Firefox do.
 

@@ -41,20 +41,22 @@
         </p>
         <script>
             // Date example
-            console.log("--- Date Examples ---");
+            console.log('--- Date Examples ---');
             const now = new Date();
-            console.log("Second since Jan 1, 1970:", now.getTime()); // milliseconds since epoch
-            console.log("Date.:", now); // current date and time
-            console.log("Year:", now.getFullYear()); // current year
-            console.log("Date and Time:", now.toLocaleString()); // localized date and time string
-            console.log("Date:", now.toLocaleDateString()); // localized date string
+            console.log('Second since Jan 1, 1970:', now.getTime()); // milliseconds since epoch
+            console.log('Date.:', now); // current date and time
+            console.log('Year:', now.getFullYear()); // current year
+            console.log('Date and Time:', now.toLocaleString()); // localized date and time string
+            console.log('Date:', now.toLocaleDateString()); // localized date string
+            //current month
+            console.log(date.getMonth());
 
             // Temporal example
-            console.log("\n--- Temporal Examples ---");
+            console.log('\n--- Temporal Examples ---');
             const today = Temporal.Now.plainDateISO();
-            console.log("Today:", today); // current date (no time)
+            console.log('Today:', today); // current date (no time)
             const nowTemporal = Temporal.Now.zonedDateTimeISO();
-            console.log("Now (with timezone):", nowTemporal); // current date and time with timezone
+            console.log('Now (with timezone):', nowTemporal); // current date and time with timezone
         </script>
     </body>
 </html>

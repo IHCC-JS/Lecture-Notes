@@ -24,14 +24,16 @@ Where to put JS?
 
 ## Debugger In browser
 
-## JS Syntax Intro
+Show students one more time how to use the Browser Developer Tools.
 
-[JavaScript Syntax](https://www.w3schools.com/js/js_syntax.asp)
-
-### External
+## External
 
 - Now we will use External. External can be linked in the header or body, but we will do in the head most of the time in this class.
     - [`externalAfter.html`](externalAfter.html)
+
+## JS Syntax Intro
+
+[JavaScript Syntax](https://www.w3schools.com/js/js_syntax.asp)
 
 ## Notes
 
