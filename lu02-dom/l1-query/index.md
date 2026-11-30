@@ -16,4 +16,4 @@ Look at w3 schools of what the [DOM](https://www.w3schools.com/js/js_htmldom.asp
 
 An HTMLCollection is not an 'array' so it does not support all array methods
 
-Starter code is stylized with Tailwind with the assistance of an LLM.
+Starter HTML is stylized with the assistance of an LLM.
