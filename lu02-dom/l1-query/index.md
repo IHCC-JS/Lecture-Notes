@@ -6,7 +6,7 @@ title: L1 - Intro to DOM
 
 Document Object Model (DOM).
 
-![DOM Digram](https://www.w3schools.com/js/pic_htmltree.gif)
+![DOM Digram](https://www.w3schools.com/js/img_htmltree_800.svg)
 
 Look at w3 schools of what the [DOM](https://www.w3schools.com/js/js_htmldom.asp) is.
 

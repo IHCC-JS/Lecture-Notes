@@ -1,49 +1,39 @@
-// THIS FILE DISPLAYS CLASS INFORMATION
-// Just focus on what to show in the DOM!
+// Find All Rows in the Table
+const rows = document.querySelectorAll('#pay-table tbody tr');
+console.log(rows);
 
-// This function gets called from HandleUserForm.js when the user picks a class
-// We will write all of our code in this function
-export function displayClassInfo(classCode) {
-    console.log("classCode:" + classCode);
-    const output = document.querySelector("#output");
-    output.innerHTML = "";
+let totalPay = 0;
 
-    if(!classCode) {
-        output.innerHTML = "<p class='text-yellow-400'>Please select a class</p>";
-        return;
-    }
+// Loop through each row
+for (const row of rows) {
+    let hourlyRate = 0;
+    let regularHours = 0;
+    let holidayHours = 0;
 
-    let classInfo = "";
+    // Get data from from row DOM
+    hourlyRate = row.querySelector('.hourly-rate').textContent;
+    regularHours = +row.querySelector('.regular-hours').textContent;
+    holidayHours = +row.querySelector('.holiday-hours').textContent;
+    console.log(
+        'Hourly Rate: ' + hourlyRate,
+        '\nRegular Hours: ' + regularHours,
+        '\nHoliday Hours: ' + holidayHours,
+    );
 
-    const h1 = document.createElement("h1");
-    const p = document.createElement("p");
-    const img = document.createElement("img");
+    // Calculate
+    const regularPay = hourlyRate * regularHours;
+    const holidayPay = hourlyRate * 2 * holidayHours;
+    const weeklyPay = regularPay + holidayPay;
+    console.log('Weekly Pay: ' + weeklyPay);
 
-    img.classList.add("w-100", "h-100");
+    // Output to the DOM
+    const payCell = document.createElement('td');
+    payCell.textContent = '$' + weeklyPay;
+    row.appendChild(payCell);
 
-    //Dynamic Rendering
-    switch(classCode) {
-        case "BCA185":
-            h1.textContent = "BCA 185 Beginner Web Dev";
-            p.textContent = "This is a beginner class for web development";
-            img.src = "https://upload.wikimedia.org/wikipedia/commons/d/d1/WWW-LetShare.svg";
-            break;
-        case "CIS598":
-            h1.textContent = "CIS 598 Python";
-            p.textContent = "This is a beginner class for Python";
-            img.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png";
-            break;
-        case "CIS198":
-            h1.textContent = "CIS 198 JavaScript";
-            p.textContent = "This is the best JS class in the world";
-            img.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1200px-Unofficial_JavaScript_logo_2.svg.png"
-            break;
-    }
-    //output to the screen
-    //do this first
-    // output.innerHTML = classInfo;
-
-    output.appendChild(h1);
-    output.appendChild(p);
-    output.appendChild(img);
+    // Totals
+    totalPay = totalPay + weeklyPay;
 }
+
+// Grand Total Output to the DOM
+document.querySelector('#total-pay').textContent = '$' + totalPay;

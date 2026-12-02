@@ -1,26 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pizza Builder</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="script.js" defer></script>
-</head>
-<body class="min-h-screen bg-amber-50 text-stone-800 flex flex-col items-center p-6">
-<h1 class="text-4xl font-extrabold tracking-wide text-red-700 drop-shadow-sm">
-    Papa's Pizzeria — Build Your Pizza
-</h1>
-<p class="text-base text-stone-600 max-w-2xl text-center mt-4 mb-6 leading-relaxed">
-    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias asperiores assumenda consequatur corporis,
-    cupiditate eum hic modi nesciunt obcaecati omnis pariatur provident, quam, quas reiciendis repudiandae sint sunt
-    totam veritatis?
-</p>
-<div id="pizza-area"
-     class="relative w-[300px] h-[300px] mx-auto my-6 rounded-full shadow-lg bg-amber-100 overflow-hidden"></div>
-<div id="order-card"
-     class="mt-2 w-[300px] mx-auto bg-amber-100/80 border-2 border-red-700 rounded-lg shadow p-4 text-left"></div>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+        />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Pizza Builder</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body
+        class="min-h-screen bg-amber-50 text-stone-800 flex flex-col items-center p-6"
+    >
+        <h1
+            class="text-4xl font-extrabold tracking-wide text-red-700 drop-shadow-sm"
+        >
+            Papa's Pizzeria — Build Your Pizza
+        </h1>
+        <p
+            class="text-base text-stone-600 max-w-2xl text-center mt-4 mb-6 leading-relaxed"
+        >
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias
+            asperiores assumenda consequatur corporis, cupiditate eum hic modi
+            nesciunt obcaecati omnis pariatur provident, quam, quas reiciendis
+            repudiandae sint sunt totam veritatis?
+        </p>
+        <table class="mb-6 border-collapse bg-white shadow">
+            <caption class="p-2 font-bold text-red-700">
+                Pizza Prices
+            </caption>
+            <thead>
+                <tr>
+                    <th class="border border-stone-400 px-4 py-2 text-left">
+                        Category
+                    </th>
+                    <th class="border border-stone-400 px-4 py-2 text-left">
+                        Choice
+                    </th>
+                    <th class="border border-stone-400 px-4 py-2 text-left">
+                        Price
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Crust</td>
+                    <td class="border border-stone-400 px-4 py-2">Thin</td>
+                    <td
+                        id="crust-thin-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        5
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Crust</td>
+                    <td class="border border-stone-400 px-4 py-2">Regular</td>
+                    <td
+                        id="crust-regular-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        7
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Crust</td>
+                    <td class="border border-stone-400 px-4 py-2">Thick</td>
+                    <td
+                        id="crust-thick-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        9
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Sauce</td>
+                    <td class="border border-stone-400 px-4 py-2">Tomato</td>
+                    <td
+                        id="sauce-tomato-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        2
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Sauce</td>
+                    <td class="border border-stone-400 px-4 py-2">White</td>
+                    <td
+                        id="sauce-white-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        3
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Sauce</td>
+                    <td class="border border-stone-400 px-4 py-2">Pesto</td>
+                    <td
+                        id="sauce-pesto-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        4
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Topping</td>
+                    <td class="border border-stone-400 px-4 py-2">Pepperoni</td>
+                    <td
+                        id="topping-pepperoni-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        3
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Topping</td>
+                    <td class="border border-stone-400 px-4 py-2">Mushrooms</td>
+                    <td
+                        id="topping-mushrooms-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        2
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-stone-400 px-4 py-2">Topping</td>
+                    <td class="border border-stone-400 px-4 py-2">Olives</td>
+                    <td
+                        id="topping-olives-price"
+                        class="border border-stone-400 px-4 py-2"
+                    >
+                        1.5
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div
+            id="order-card"
+            class="mt-2 w-[300px] mx-auto bg-amber-100/80 border-2 border-red-700 rounded-lg shadow p-4 text-left"
+        ></div>
+    </body>
 </html>
