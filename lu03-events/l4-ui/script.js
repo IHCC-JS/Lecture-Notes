@@ -17,5 +17,6 @@ form.addEventListener('submit', (event) => {
     const tipAmount = bill * (tipPercent / 100);
     const total = bill + tipAmount;
 
-    result.textContent = `Tip: $${tipAmount.toFixed(2)} | Total: $${total.toFixed(2)}`;
+    result.textContent =
+        'Tip: ' + tipAmount.toFixed(2) + ' | Total: ' + total.toFixed(2);
 });

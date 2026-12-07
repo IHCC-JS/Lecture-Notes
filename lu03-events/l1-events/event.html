@@ -1,22 +1,59 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-    <title>Document Object Model</title>
-</head>
-<body>
-<button>Click Me</button>
-<script>
-    const button = document.querySelector('button')
-    button.addEventListener('click', e => {
-        console.log('e gives the event listener object:', e)
-        console.log('e.target gives the selected element: ', e.target)
-        console.log(
-            'e.target.textContent gives content of selected element: ',
-            e.target.textContent
-        )
-        //change buttons text
-        e.target.textContent = "i was clicked";
-    })
-</script>
-</body>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Event Playground</title>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <h1>Event Playground</h1>
+
+        <section>
+            <h2>Input, focus, and blur</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" />
+            <p id="name-help">Select the field to see a hint.</p>
+            <p id="greeting">Hello!</p>
+        </section>
+
+        <section>
+            <h2>Mouse enter and leave</h2>
+            <div
+                id="mouse-box"
+                style="background-color: lightblue; padding: 20px; width: 200px"
+            >
+                Move the pointer over this box.
+            </div>
+            <p id="mouse-message">The pointer is outside the box.</p>
+        </section>
+
+        <section>
+            <h2>Change a selection</h2>
+            <label for="color">Choose a color:</label>
+            <select id="color">
+                <option value="red">Red</option>
+                <option value="green">Green</option>
+                <option value="blue">Blue</option>
+            </select>
+            <p id="color-message">You chose red.</p>
+        </section>
+
+        <section>
+            <h2>Key down</h2>
+            <label for="key-input">Press a key here:</label>
+            <input type="text" id="key-input" />
+            <p id="key-message">No key pressed yet.</p>
+        </section>
+
+        <section>
+            <h2>Change a checkbox</h2>
+            <label>
+                <input type="checkbox" id="show-note" />
+                Show the note
+            </label>
+            <!-- By default (without any JS), the note is hidden. -->
+            <p id="note" hidden>This is the note.</p>
+        </section>
+    </body>
 </html>

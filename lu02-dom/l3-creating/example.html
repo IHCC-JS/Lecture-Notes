@@ -1,41 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weekly Pay</title>
-    <script src="fillPage.js" defer></script>
-</head>
-<body>
-    <h1>Weekly Pay</h1>
-    <p>Holiday hours are paid at twice the hourly rate.</p>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Weekly Pay</title>
+        <script src="fillPage.js" defer></script>
+    </head>
+    <body>
+        <h1>Weekly Pay</h1>
+        <p>Holiday hours are paid at twice the hourly rate.</p>
 
-    <table id="pay-table">
-        <thead>
-            <tr>
-                <th scope="col">Employee</th>
-                <th scope="col">Hourly Rate ($)</th>
-                <th scope="col">Regular Hours</th>
-                <th scope="col">Holiday Hours</th>
-                <th scope="col">Weekly Pay</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <th scope="row">Taylor</th>
-                <td class="hourly-rate">20</td>
-                <td class="regular-hours">32</td>
-                <td class="holiday-hours">8</td>
-            </tr>
-            <tr>
-                <th scope="row">Jordan</th>
-                <td class="hourly-rate">15</td>
-                <td class="regular-hours">36</td>
-                <td class="holiday-hours">4</td>
-            </tr>
-        </tbody>
-    </table>
+        <table id="pay-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Hourly Rate ($)</th>
+                    <th>Regular Hours</th>
+                    <th>Holiday Hours</th>
+                    <th>Weekly Pay</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Taylor</th>
+                    <td class="hourly-rate">20</td>
+                    <td class="regular-hours">32</td>
+                    <td class="holiday-hours">8</td>
+                </tr>
+                <tr>
+                    <th scope="row">Jordan</th>
+                    <td class="hourly-rate">15</td>
+                    <td class="regular-hours">36</td>
+                    <td class="holiday-hours">4</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p>Total weekly pay: <span id="total-pay"></span></p>
-</body>
+        <p>Total weekly pay: <span id="total-pay"></span></p>
+    </body>
 </html>

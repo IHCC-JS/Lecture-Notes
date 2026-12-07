@@ -36,11 +36,15 @@ const TOPPING_OLIVES_PRICE = Number(
 let totalPrice = 0;
 
 // User input
-const userCrust = prompt('Choose your crust: thin, regular, or thick?');
-const userSauce = prompt('Choose your sauce: tomato, white, or pesto?');
-const userTopping = prompt(
-    'Choose one topping: pepperoni, mushrooms or olives',
-);
+const userCrust = prompt('Choose your crust: thin, regular, or thick?')
+    .toLocaleLowerCase()
+    .trim();
+const userSauce = prompt('Choose your sauce: tomato, white, or pesto?')
+    .toLocaleLowerCase()
+    .trim();
+const userTopping = prompt('Choose one topping: pepperoni, mushrooms or olives')
+    .toLocaleLowerCase()
+    .trim();
 
 let crust, sauce, topping;
 
