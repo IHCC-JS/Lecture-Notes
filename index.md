@@ -36,6 +36,15 @@ However, you need to have the following installed.
       It's [FOSS](https://hg.mozilla.org/mozilla-central/) and [open](https://www.mozilla.org/en-US/about/manifesto/).
     - [Chrome](https://www.google.com/chrome/) It's used by everyone, so testing your website with it is important.
 
+### Allow Scripts Windows
+
+On Windows you might get an error when trying to run `npm i` or `npm test` that says "running scripts is disabled on this system".
+To fix this, you need to allow scripts to run on your system.
+
+```bash
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
 ## [How to complete the Labs](#how-to-complete-the-labs)
 
 Each lab is a self-contained project that uses the concepts covered in the learning unit.

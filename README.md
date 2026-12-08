@@ -22,3 +22,14 @@ You might want to keep them in separate folders.
 ```bash
 git pull origin main
 ```
+
+## Running the Website Locally
+
+This website uses Jekyll to build the website. You can run it locally on your computer by following these steps.
+
+[GitHub Docs: Testing your GitHub Pages site locally with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll)
+
+```bash
+# Once everything is installed
+jekyll serve
+```

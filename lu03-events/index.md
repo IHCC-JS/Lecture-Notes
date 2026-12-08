@@ -34,3 +34,11 @@ Use event listeners to respond to mouse, keyboard, and form events, turning user
 {% endfor %}
 
 </ul>
+
+# Demos
+
+These "Demo" pages are designed to provide you an extra example of how to implement the concepts from the lecture concepts.
+A "Putting It All Together" kind of thing.
+If you want to make these demos into challenges, feel free to not look at the solution code and try to implement it yourself based on the description and images below.
+
+- [LU03 - Demo](demo/)

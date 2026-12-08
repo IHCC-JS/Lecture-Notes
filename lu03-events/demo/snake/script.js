@@ -12,12 +12,12 @@ const area_w = 640,
     D_LEFT = 37,
     D_RIGHT = 39;
 
-var canvas = document.getElementById("g"),
-    ctx = canvas.getContext("2d"),
+var canvas = document.getElementById('g'),
+    ctx = canvas.getContext('2d'),
     phys_timer = null,
     dir = 0,
     started = !1,
-    pos = [{x: Math.round(area_tile_w / 2), y: Math.round(area_tile_h / 2)}],
+    pos = [{ x: Math.round(area_tile_w / 2), y: Math.round(area_tile_h / 2) }],
     food = null,
     ctrl_stack = [],
     forgive = !1;
@@ -29,11 +29,11 @@ function pos_equal(e, a) {
 function place_food() {
     var e;
     do {
-        (food = {
+        ((food = {
             x: Math.floor(Math.random() * area_tile_w),
             y: Math.floor(Math.random() * area_tile_h),
         }),
-            (e = !1);
+            (e = !1));
         for (var a = 0; a < pos.length; a++)
             if (pos_equal(pos[a], food)) {
                 e = !0;
@@ -45,7 +45,7 @@ function place_food() {
 function draw_internal() {
     if (
         (ctx.clearRect(0, 0, area_w, area_h),
-            (ctx.fillStyle = "white"),
+        (ctx.fillStyle = 'white'),
         pos.length > 1)
     )
         for (var e = 1; e < pos.length; e++) {
@@ -61,21 +61,21 @@ function draw_internal() {
                 d = (1 + l - o) * tile_sz - 2 * padding;
             0 == i && _ == area_tile_w - 1
                 ? (ctx.fillRect(0, n, tile_sz - padding, d),
-                    ctx.fillRect(
-                        area_w - tile_sz + padding,
-                        n,
-                        tile_sz - padding,
-                        d
-                    ))
+                  ctx.fillRect(
+                      area_w - tile_sz + padding,
+                      n,
+                      tile_sz - padding,
+                      d,
+                  ))
                 : 0 == o && l == area_tile_h - 1
-                    ? (ctx.fillRect(r, 0, s, tile_sz - padding),
-                        ctx.fillRect(
-                            r,
-                            area_h - tile_sz + padding,
-                            s,
-                            tile_sz - padding
-                        ))
-                    : ctx.fillRect(r, n, s, d);
+                  ? (ctx.fillRect(r, 0, s, tile_sz - padding),
+                    ctx.fillRect(
+                        r,
+                        area_h - tile_sz + padding,
+                        s,
+                        tile_sz - padding,
+                    ))
+                  : ctx.fillRect(r, n, s, d);
         }
     else {
         var c = pos[0];
@@ -83,28 +83,28 @@ function draw_internal() {
             c.x * tile_sz + padding,
             c.y * tile_sz + padding,
             tile_sz - 2 * padding,
-            tile_sz - 2 * padding
+            tile_sz - 2 * padding,
         );
     }
     food &&
-    ((ctx.fillStyle = "lime"),
+        ((ctx.fillStyle = 'lime'),
         ctx.fillRect(
             food.x * tile_sz + food_padding,
             food.y * tile_sz + food_padding,
             tile_sz - 2 * food_padding,
-            tile_sz - 2 * food_padding
+            tile_sz - 2 * food_padding,
         ));
 }
 
 function draw_loop() {
-    draw_internal(), window.requestAnimationFrame(draw_loop);
+    (draw_internal(), window.requestAnimationFrame(draw_loop));
 }
 
 function end_game(e) {
-    clearInterval(phys_timer),
+    (clearInterval(phys_timer),
         setTimeout(function () {
             alert(e);
-        }, 250);
+        }, 250));
 }
 
 function physics_loop() {
@@ -131,8 +131,8 @@ function physics_loop() {
         case D_RIGHT:
             e.x++;
     }
-    e.x < 0 ? (e.x = area_tile_w - 1) : e.x >= area_tile_w && (e.x = 0),
-        e.y < 0 ? (e.y = area_tile_h - 1) : e.y >= area_tile_h && (e.y = 0);
+    (e.x < 0 ? (e.x = area_tile_w - 1) : e.x >= area_tile_w && (e.x = 0),
+        e.y < 0 ? (e.y = area_tile_h - 1) : e.y >= area_tile_h && (e.y = 0));
     var t = !1,
         i = pos_equal(e, food);
     if (!i) {
@@ -141,21 +141,21 @@ function physics_loop() {
                 t = !0;
                 break;
             }
-        t && (forgive ? end_game("Game over!") : (forgive = !0));
+        t && (forgive ? end_game('Game over!') : (forgive = !0));
     }
     t ||
-    (i || pos.shift(),
+        (i || pos.shift(),
         pos.push(e),
-    i &&
-    (pos.length == max_snake
-        ? ((food = null), end_game("YOU'RE WINNER !"))
-        : place_food()),
+        i &&
+            (pos.length == max_snake
+                ? ((food = null), end_game("YOU'RE WINNER !"))
+                : place_food()),
         (forgive = !1));
 }
 
 function start_game() {
-    (phys_timer = setInterval(physics_loop, 150)),
-        window.requestAnimationFrame(draw_loop);
+    ((phys_timer = setInterval(physics_loop, 150)),
+        window.requestAnimationFrame(draw_loop));
 }
 
 function dir_is_opposing(e, a) {
@@ -167,7 +167,7 @@ function dir_is_opposing(e, a) {
     );
 }
 
-document.addEventListener("keydown", function (e) {
+(document.addEventListener('keydown', function (e) {
     switch (e.keyCode) {
         case D_UP:
         case D_LEFT:
@@ -178,4 +178,4 @@ document.addEventListener("keydown", function (e) {
     !started && ctrl_stack.length > 0 && ((started = !0), start_game());
 }),
     place_food(),
-    draw_internal();
+    draw_internal());
